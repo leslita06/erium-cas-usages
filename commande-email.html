@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commande par email · Erium</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;background:#F7FAFC;min-height:100vh;padding:32px 16px}
+.container{max-width:900px;margin:0 auto}
+.header{text-align:center;margin-bottom:32px}
+.header img{height:48px;margin-bottom:16px}
+h1{color:#2D3748;font-size:24px;font-weight:700;margin-bottom:8px}
+.subtitle{color:#718096;font-size:15px}
+.email-thread{background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);overflow:hidden}
+.email{padding:28px 32px;border-bottom:1px solid #E2E8F0}
+.email:last-child{border-bottom:none}
+.email-header{display:flex;align-items:center;margin-bottom:16px}
+.avatar{width:44px;height:44px;border-radius:50%;margin-right:14px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;font-size:16px}
+.avatar.hospital{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%)}
+.avatar.erium{background:#7DC5C1}
+.email-meta h3{font-size:15px;color:#2D3748;font-weight:600;margin-bottom:2px}
+.email-meta span{font-size:13px;color:#A0AEC0}
+.email-body{color:#4A5568;font-size:15px;line-height:1.7;padding-left:58px}
+.email-body p{margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#E6FFFA;color:#319795;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;margin-top:8px}
+.badge.success{background:#C6F6D5;color:#276749}
+.badge.ai{background:#FED7E2;color:#B83280}
+.confirmation-box{background:#F0FFF4;border:2px solid #9AE6B4;border-radius:12px;padding:20px 24px;margin-top:16px}
+.confirmation-box h4{color:#276749;font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.confirmation-table{width:100%;font-size:14px}
+.confirmation-table td{padding:6px 0;color:#4A5568}
+.confirmation-table td:first-child{color:#718096;width:140px}
+.timeline{margin-top:24px;padding:20px 24px;background:#EDF2F7;border-radius:12px}
+.timeline h4{color:#2D3748;font-size:14px;margin-bottom:12px}
+.timeline-item{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:13px;color:#4A5568}
+.timeline-dot{width:10px;height:10px;border-radius:50%;background:#7DC5C1}
+.timeline-dot.pending{background:#CBD5E0}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<img src="https://leslita06.github.io/erium-cas-usages/logo.png" alt="Erium">
+<h1>Commande par email</h1>
+<p class="subtitle">L'IA lit le mail du client, extrait la commande, vérifie le stock et répond</p>
+</div>
+
+<div class="email-thread">
+<div class="email">
+<div class="email-header">
+<div class="avatar hospital">CF</div>
+<div class="email-meta">
+<h3>Clinique Farah</h3>
+<span>clinique.farah@gmail.com · 30 nov. 2026, 09:12</span>
+</div>
+</div>
+<div class="email-body">
+<p>Bonjour,</p>
+<p>Je veux 10 bouteilles d'oxygène B50 et 5 bouteilles de protoxyde d'azote.</p>
+<p>Merci de me confirmer la disponibilité.</p>
+<p>Cordialement,<br>Dr. Konan - Clinique Farah</p>
+</div>
+</div>
+
+<div class="email" style="background:#FAFCFF">
+<div class="email-header">
+<div class="avatar erium">E</div>
+<div class="email-meta">
+<h3>Erium · Assistant IA</h3>
+<span>commandes@erium.ci · 30 nov. 2026, 09:12 <span class="badge ai">🤖 Réponse automatique</span></span>
+</div>
+</div>
+<div class="email-body">
+<p>Bonjour Dr. Konan,</p>
+<p>J'ai bien reçu votre commande. Voici ce que j'ai compris :</p>
+
+<div class="confirmation-box">
+<h4>✅ Commande confirmée</h4>
+<table class="confirmation-table">
+<tr><td>Oxygène B50</td><td><strong>10 bouteilles</strong> · En stock ✓</td></tr>
+<tr><td>Protoxyde d'azote</td><td><strong>5 bouteilles</strong> · En stock ✓</td></tr>
+<tr><td>Montant estimé</td><td><strong>875 000 FCFA</strong> HT</td></tr>
+<tr><td>Livraison prévue</td><td><strong>Lundi 2 décembre</strong> matin</td></tr>
+</table>
+</div>
+
+<p style="margin-top:16px">Répondez <strong>« OK »</strong> pour confirmer, ou précisez si vous souhaitez modifier la quantité.</p>
+
+<div class="timeline">
+<h4>Suivi de votre commande</h4>
+<div class="timeline-item"><div class="timeline-dot"></div> Commande reçue et analysée</div>
+<div class="timeline-item"><div class="timeline-dot"></div> Stock vérifié</div>
+<div class="timeline-item"><div class="timeline-dot pending"></div> En attente de confirmation client</div>
+<div class="timeline-item"><div class="timeline-dot pending"></div> Préparation</div>
+<div class="timeline-item"><div class="timeline-dot pending"></div> Livraison</div>
+</div>
+
+<p style="margin-top:16px">Cordialement,<br><strong>L'équipe Erium</strong></p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
