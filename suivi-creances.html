@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suivi des créances · Erium</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;background:#F7FAFC;min-height:100vh;padding:32px 16px}
+.container{max-width:1100px;margin:0 auto}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.header-left{display:flex;align-items:center;gap:16px}
+.header img{height:40px}
+h1{color:#2D3748;font-size:22px;font-weight:700}
+.stats{display:flex;gap:16px}
+.stat{background:#fff;border-radius:12px;padding:16px 24px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.stat-value{font-size:24px;font-weight:700;color:#2D3748}
+.stat-label{font-size:12px;color:#718096;margin-top:4px}
+.stat.warning .stat-value{color:#DD6B20}
+.stat.danger .stat-value{color:#E53E3E}
+.stat.success .stat-value{color:#38A169}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);overflow:hidden}
+.card-header{padding:20px 28px;border-bottom:1px solid #E2E8F0;display:flex;align-items:center;justify-content:space-between}
+.card-header h2{font-size:16px;color:#2D3748;font-weight:600}
+.badge-ai{background:#FED7E2;color:#B83280;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px}
+table{width:100%;border-collapse:collapse}
+th{background:#F7FAFC;padding:14px 20px;text-align:left;font-size:12px;font-weight:600;color:#718096;text-transform:uppercase;letter-spacing:0.5px}
+td{padding:16px 20px;border-bottom:1px solid #EDF2F7;font-size:14px;color:#4A5568}
+tr:hover{background:#FAFCFF}
+.client-cell{display:flex;align-items:center;gap:12px}
+.client-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px}
+.client-name{font-weight:500;color:#2D3748}
+.client-type{font-size:12px;color:#A0AEC0}
+.amount{font-weight:600;color:#2D3748}
+.status{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;display:inline-block}
+.status.paid{background:#C6F6D5;color:#276749}
+.status.pending{background:#FEEBC8;color:#C05621}
+.status.late{background:#FED7D7;color:#C53030}
+.status.promise{background:#BEE3F8;color:#2B6CB0}
+.ai-note{background:#FAF5FF;border-left:3px solid #9F7AEA;padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;color:#553C9A;margin-top:8px}
+.ai-action{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ai-action button{background:#7DC5C1;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer}
+.ai-action button:hover{background:#5FB3AE}
+.ai-action span{font-size:12px;color:#718096}
+.probability{display:flex;align-items:center;gap:8px}
+.prob-bar{width:60px;height:6px;background:#E2E8F0;border-radius:3px;overflow:hidden}
+.prob-fill{height:100%;border-radius:3px}
+.prob-high .prob-fill{background:#38A169;width:85%}
+.prob-medium .prob-fill{background:#DD6B20;width:60%}
+.prob-low .prob-fill{background:#E53E3E;width:30%}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<div class="header-left">
+<img src="https://leslita06.github.io/erium-cas-usages/logo.png" alt="Erium">
+<h1>Suivi des créances</h1>
+</div>
+<div class="stats">
+<div class="stat"><div class="stat-value">47,2 M</div><div class="stat-label">Total créances FCFA</div></div>
+<div class="stat warning"><div class="stat-value">12,8 M</div><div class="stat-label">En retard (+30j)</div></div>
+<div class="stat success"><div class="stat-value">78%</div><div class="stat-label">Taux recouvrement</div></div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<h2>Suivi intelligent des paiements</h2>
+<div class="badge-ai">🤖 Mise à jour automatique via emails</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Client</th>
+<th>Facture</th>
+<th>Montant</th>
+<th>Échéance</th>
+<th>Statut</th>
+<th>Probabilité 30j</th>
+<th>Dernière action IA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<div class="client-cell">
+<div class="client-avatar">CC</div>
+<div><div class="client-name">CHU de Cocody</div><div class="client-type">Hôpital public</div></div>
+</div>
+</td>
+<td>FAC-2026-0847</td>
+<td class="amount">4 250 000</td>
+<td>15 nov. 2026</td>
+<td><span class="status promise">Promesse</span></td>
+<td>
+<div class="probability prob-high">
+<div class="prob-bar"><div class="prob-fill"></div></div>
+<span style="font-size:13px;color:#38A169;font-weight:500">85%</span>
+</div>
+</td>
+<td>
+<div class="ai-note">📧 Email reçu : « Paiement prévu vendredi 6 décembre »</div>
+</td>
+</tr>
+<tr>
+<td>
+<div class="client-cell">
+<div class="client-avatar">CF</div>
+<div><div class="client-name">Clinique Farah</div><div class="client-type">Clinique privée</div></div>
+</div>
+</td>
+<td>FAC-2026-0912</td>
+<td class="amount">1 875 000</td>
+<td>20 nov. 2026</td>
+<td><span class="status late">Retard 10j</span></td>
+<td>
+<div class="probability prob-medium">
+<div class="prob-bar"><div class="prob-fill"></div></div>
+<span style="font-size:13px;color:#DD6B20;font-weight:500">60%</span>
+</div>
+</td>
+<td>
+<div class="ai-note">⚠️ Pas de réponse à la relance du 25/11</div>
+<div class="ai-action"><button>Relancer par email</button><span>Suggestion IA</span></div>
+</td>
+</tr>
+<tr>
+<td>
+<div class="client-cell">
+<div class="client-avatar">HG</div>
+<div><div class="client-name">Hôpital Général</div><div class="client-type">Hôpital public</div></div>
+</div>
+</td>
+<td>FAC-2026-0956</td>
+<td class="amount">6 420 000</td>
+<td>28 nov. 2026</td>
+<td><span class="status pending">En attente</span></td>
+<td>
+<div class="probability prob-high">
+<div class="prob-bar"><div class="prob-fill"></div></div>
+<span style="font-size:13px;color:#38A169;font-weight:500">90%</span>
+</div>
+</td>
+<td>
+<div class="ai-note">✅ Bon payeur historique · Rappel prévu J+5</div>
+</td>
+</tr>
+<tr>
+<td>
+<div class="client-cell">
+<div class="client-avatar">PM</div>
+<div><div class="client-name">Polyclinique Marcory</div><div class="client-type">Clinique privée</div></div>
+</div>
+</td>
+<td>FAC-2026-0834</td>
+<td class="amount">3 150 000</td>
+<td>10 oct. 2026</td>
+<td><span class="status late">Retard 51j</span></td>
+<td>
+<div class="probability prob-low">
+<div class="prob-bar"><div class="prob-fill"></div></div>
+<span style="font-size:13px;color:#E53E3E;font-weight:500">30%</span>
+</div>
+</td>
+<td>
+<div class="ai-note">🚨 3 relances sans réponse · Escalade recommandée</div>
+<div class="ai-action"><button>Préparer mise en demeure</button><span>Suggestion IA</span></div>
+</td>
+</tr>
+<tr>
+<td>
+<div class="client-cell">
+<div class="client-avatar">CB</div>
+<div><div class="client-name">Centre Bethesda</div><div class="client-type">Centre médical</div></div>
+</div>
+</td>
+<td>FAC-2026-0978</td>
+<td class="amount">2 340 000</td>
+<td>25 nov. 2026</td>
+<td><span class="status paid">Payé</span></td>
+<td>
+<div class="probability prob-high">
+<div class="prob-bar"><div class="prob-fill"></div></div>
+<span style="font-size:13px;color:#38A169;font-weight:500">100%</span>
+</div>
+</td>
+<td>
+<div class="ai-note">✅ Virement reçu le 29/11 · Remerciement envoyé</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</body>
+</html>

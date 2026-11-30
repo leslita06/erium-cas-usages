@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapport hebdomadaire · CHU de Cocody · Erium</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;background:#F7FAFC;min-height:100vh;padding:32px 16px}
+.container{max-width:900px;margin:0 auto}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.header-left{display:flex;align-items:center;gap:16px}
+.header img{height:40px}
+h1{color:#2D3748;font-size:22px;font-weight:700}
+.date-badge{background:#E6FFFA;color:#319795;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:500}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.06);text-align:center}
+.kpi-value{font-size:32px;font-weight:700;color:#7DC5C1}
+.kpi-label{font-size:12px;color:#718096;margin-top:6px}
+.kpi-change{font-size:12px;margin-top:4px;font-weight:500}
+.kpi-change.up{color:#E53E3E}
+.kpi-change.down{color:#38A169}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);overflow:hidden;margin-bottom:24px}
+.card-header{padding:20px 28px;border-bottom:1px solid #E2E8F0;display:flex;align-items:center;justify-content:space-between}
+.card-header h2{font-size:16px;color:#2D3748;font-weight:600}
+.card-body{padding:24px 28px}
+table{width:100%;border-collapse:collapse}
+th{background:#F7FAFC;padding:12px 16px;text-align:left;font-size:12px;font-weight:600;color:#718096;text-transform:uppercase}
+td{padding:14px 16px;border-bottom:1px solid #EDF2F7;font-size:14px;color:#4A5568}
+.service-name{font-weight:500;color:#2D3748}
+.change-up{color:#E53E3E;font-weight:500}
+.change-down{color:#38A169;font-weight:500}
+.alert-box{background:#FFFBEB;border-left:4px solid #F6AD55;padding:16px 20px;border-radius:0 12px 12px 0;display:flex;align-items:flex-start;gap:12px}
+.alert-icon{font-size:20px}
+.alert-content h4{color:#C05621;font-size:14px;font-weight:600;margin-bottom:4px}
+.alert-content p{color:#744210;font-size:13px}
+.epreuves-list{display:grid;gap:12px}
+.epreuve-item{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#F7FAFC;border-radius:10px}
+.epreuve-info{display:flex;align-items:center;gap:12px}
+.epreuve-icon{width:36px;height:36px;background:#7DC5C1;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+.epreuve-id{font-weight:500;color:#2D3748;font-size:14px}
+.epreuve-type{font-size:12px;color:#718096}
+.epreuve-date{font-size:13px;color:#E53E3E;font-weight:500}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<div class="header-left">
+<img src="https://leslita06.github.io/erium-cas-usages/logo.png" alt="Erium">
+<h1>CHU de Cocody</h1>
+</div>
+<div class="date-badge">📅 Semaine du 25 au 30 novembre 2026</div>
+</div>
+<div class="kpi-row">
+<div class="kpi">
+<div class="kpi-value">127</div>
+<div class="kpi-label">Bouteilles livrées</div>
+<div class="kpi-change down">▼ 3% vs sem. préc.</div>
+</div>
+<div class="kpi">
+<div class="kpi-value">4 820</div>
+<div class="kpi-label">m³ d'oxygène</div>
+<div class="kpi-change up">▲ 5%</div>
+</div>
+<div class="kpi">
+<div class="kpi-value">98%</div>
+<div class="kpi-label">Taux de service</div>
+<div class="kpi-change down">stable</div>
+</div>
+<div class="kpi">
+<div class="kpi-value">6j</div>
+<div class="kpi-label">Stock restant</div>
+<div class="kpi-change up">⚠️ Bas</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<h2>Consommation par service</h2>
+</div>
+<div class="card-body">
+<table>
+<thead>
+<tr><th>Service</th><th>Bouteilles</th><th>Volume</th><th>Évolution</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="service-name">Bloc opératoire</td>
+<td>42</td>
+<td>1 596 m³</td>
+<td class="change-down">▼ 8%</td>
+</tr>
+<tr>
+<td class="service-name">Réanimation</td>
+<td>35</td>
+<td>1 330 m³</td>
+<td class="change-up">▲ 12%</td>
+</tr>
+<tr>
+<td class="service-name">Urgences</td>
+<td>28</td>
+<td>1 064 m³</td>
+<td>—</td>
+</tr>
+<tr>
+<td class="service-name">Maternité</td>
+<td>22</td>
+<td>836 m³</td>
+<td class="change-down">▼ 5%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<div class="card-body">
+<div class="alert-box">
+<div class="alert-icon">⚠️</div>
+<div class="alert-content">
+<h4>Attention : consommation en hausse</h4>
+<p>La réanimation a augmenté de 12% cette semaine. Au rythme actuel, votre stock couvrira 6 jours. Une livraison anticipée est recommandée.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<h2>Prochaines épreuves de bouteilles</h2>
+</div>
+<div class="card-body">
+<div class="epreuves-list">
+<div class="epreuve-item">
+<div class="epreuve-info">
+<div class="epreuve-icon">O₂</div>
+<div>
+<div class="epreuve-id">OXY-2024-0847</div>
+<div class="epreuve-type">Oxygène B50</div>
+</div>
+</div>
+<div class="epreuve-date">5 déc. 2026</div>
+</div>
+<div class="epreuve-item">
+<div class="epreuve-info">
+<div class="epreuve-icon">O₂</div>
+<div>
+<div class="epreuve-id">OXY-2024-0923</div>
+<div class="epreuve-type">Oxygène B50</div>
+</div>
+</div>
+<div class="epreuve-date">12 déc. 2026</div>
+</div>
+<div class="epreuve-item">
+<div class="epreuve-info">
+<div class="epreuve-icon">O₂</div>
+<div>
+<div class="epreuve-id">OXY-2023-0412</div>
+<div class="epreuve-type">Oxygène B20</div>
+</div>
+</div>
+<div class="epreuve-date">15 déc. 2026</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alerte stock · Clinique Farah · Erium</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;background:#F7FAFC;min-height:100vh;padding:32px 16px}
+.container{max-width:600px;margin:0 auto}
+.card{background:#fff;border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,0.1);overflow:hidden}
+.alert-header{background:linear-gradient(135deg,#E53E3E 0%,#C53030 100%);padding:32px;text-align:center;color:#fff}
+.alert-icon{font-size:48px;margin-bottom:12px}
+.alert-header h1{font-size:22px;font-weight:700;margin-bottom:8px}
+.alert-header p{font-size:14px;opacity:0.9}
+.client-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.2);padding:8px 16px;border-radius:20px;margin-top:16px;font-size:13px}
+.body{padding:32px}
+.kpi-row{display:flex;justify-content:center;gap:32px;margin-bottom:28px}
+.kpi{text-align:center}
+.kpi-value{font-size:48px;font-weight:700;color:#E53E3E}
+.kpi-label{font-size:13px;color:#718096;margin-top:4px}
+.recommendation{background:#F0FFF4;border:2px solid #9AE6B4;border-radius:16px;padding:24px}
+.recommendation h3{color:#276749;font-size:15px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.recommendation-table{width:100%}
+.recommendation-table td{padding:10px 0;font-size:14px;color:#4A5568}
+.recommendation-table td:first-child{color:#718096}
+.recommendation-table td:last-child{text-align:right;font-weight:600;color:#2D3748}
+.cta{margin-top:28px;text-align:center}
+.cta-button{display:inline-flex;align-items:center;gap:10px;background:#7DC5C1;color:#fff;padding:16px 36px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;transition:all 0.2s}
+.cta-button:hover{background:#5FB3AE;transform:translateY(-2px);box-shadow:0 4px 12px rgba(125,197,193,0.4)}
+.cta-hint{margin-top:12px;font-size:13px;color:#718096}
+.footer{padding:24px 32px;background:#F7FAFC;text-align:center}
+.footer p{font-size:12px;color:#A0AEC0}
+.timeline{margin-top:24px}
+.timeline h4{font-size:14px;color:#2D3748;margin-bottom:12px}
+.timeline-item{display:flex;align-items:center;gap:12px;padding:8px 0}
+.timeline-dot{width:12px;height:12px;border-radius:50%;background:#CBD5E0}
+.timeline-dot.done{background:#38A169}
+.timeline-dot.current{background:#7DC5C1;box-shadow:0 0 0 4px rgba(125,197,193,0.3)}
+.timeline-text{font-size:13px;color:#4A5568}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="card">
+<div class="alert-header">
+<div class="alert-icon">🚨</div>
+<h1>Stock bas détecté</h1>
+<p>Votre stock d'oxygène est passé sous le seuil de sécurité</p>
+<div class="client-badge">🏥 Clinique Farah</div>
+</div>
+<div class="body">
+<div class="kpi-row">
+<div class="kpi">
+<div class="kpi-value">8</div>
+<div class="kpi-label">bouteilles en stock</div>
+</div>
+<div class="kpi">
+<div class="kpi-value">4</div>
+<div class="kpi-label">jours d'autonomie</div>
+</div>
+</div>
+<div class="recommendation">
+<h3>✅ Ce que nous vous proposons</h3>
+<table class="recommendation-table">
+<tr><td>Produit</td><td>Oxygène B50</td></tr>
+<tr><td>Quantité recommandée</td><td>20 bouteilles</td></tr>
+<tr><td>Basé sur</td><td>2 bouteilles/jour (historique)</td></tr>
+<tr><td>Délai de livraison</td><td>24-48h</td></tr>
+<tr><td>Date limite recommandée</td><td>3 décembre 2026</td></tr>
+</table>
+</div>
+<div class="cta">
+<a href="#" class="cta-button">✓ Confirmer la commande</a>
+<p class="cta-hint">Ou répondez simplement « OK » à l'email</p>
+</div>
+<div class="timeline">
+<h4>Suivi de l'alerte</h4>
+<div class="timeline-item">
+<div class="timeline-dot done"></div>
+<span class="timeline-text">Stock analysé automatiquement</span>
+</div>
+<div class="timeline-item">
+<div class="timeline-dot done"></div>
+<span class="timeline-text">Alerte générée et envoyée</span>
+</div>
+<div class="timeline-item">
+<div class="timeline-dot current"></div>
+<span class="timeline-text">En attente de confirmation</span>
+</div>
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<span class="timeline-text">Préparation de la livraison</span>
+</div>
+</div>
+</div>
+<div class="footer">
+<p>Erium · Gaz médicaux · Abidjan<br>
+Cette alerte a été générée automatiquement par l'assistant IA</p>
+</div>
+</div>
+</div>
+</body>
+</html>
