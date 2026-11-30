@@ -1,0 +1,102 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Centrale de gaz médicaux : choisir, commander</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:#F4F6F9;color:#1E2648;-webkit-font-smoothing:antialiased}
+.top{display:flex;align-items:center;gap:16px;background:#fff;padding:14px 28px;border-bottom:1px solid #E3E7EE;position:relative;z-index:5}
+.top img{height:28px}.top .t{font-weight:700;font-size:16px}.top .s{margin-left:auto;font-size:11.5px;background:#E7F4F3;color:#1F7A74;padding:6px 12px;border-radius:20px;font-weight:700}
+.c{background:#fff;border:1px solid #E3E7EE;border-radius:14px;padding:16px}
+h3{font-size:13.5px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.p{display:inline-block;padding:3px 9px;border-radius:12px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.ok{background:#E6F6EF;color:#0F7A4A}.wa{background:#FFF4E5;color:#B45309}.ko{background:#FDECE9;color:#B42318}.bl{background:#E7F4F3;color:#1F7A74}.nv{background:#E8EAF2;color:#1E2648}
+.btn svg,.btn2 svg{width:15px;height:15px;flex:none}.leaflet-tile-pane{filter:grayscale(.85) brightness(1.06) contrast(.92)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;background:#E4371E;color:#fff;font-size:12px;font-weight:700;border:0;cursor:pointer;font-family:inherit}
+.btn2{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid #CBD5E1;background:#fff;font-size:12px;font-weight:600;color:#334155;cursor:pointer;font-family:inherit}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{padding:7px 12px;border-radius:20px;background:#fff;border:1px solid #E3E7EE;font-size:11.5px;font-weight:600;color:#475569;cursor:pointer;font-family:inherit}
+.seg button.on{background:#1E2648;color:#fff;border-color:#1E2648}
+.kk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.kv{font-size:26px;font-weight:700}.kl{font-size:11.5px;color:#64748B;margin-top:3px}
+.ico{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:#FDECE9;color:#E4371E;flex:none}
+.ico svg{width:17px;height:17px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:8px 6px;border-bottom:1px solid #EEF1F5;text-align:left}th{color:#64748B;font-weight:600;font-size:10.5px;text-transform:uppercase}
+.foot{padding:4px 28px 18px;font-size:10.5px;color:#94A3B8}
+
+body{overflow:hidden}#v{position:absolute;top:57px;left:0;right:360px;bottom:0;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#FFFFFF 0%,#E9EDF3 70%)}
+#side{position:absolute;top:57px;right:0;width:360px;bottom:0;background:#fff;border-left:1px solid #E3E7EE;padding:20px;overflow:auto}
+.hint{position:absolute;left:20px;top:75px;background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center;z-index:3;box-shadow:0 6px 18px rgba(30,38,72,.08)}
+.hint .ico{width:26px;height:26px}
+.lst{display:grid;gap:8px;margin-top:12px}.it{display:flex;gap:10px;align-items:center;border:1px solid #E3E7EE;border-radius:12px;padding:10px;cursor:pointer;font-size:12px}
+.it.on{border-color:#E4371E;background:#FFF7F5}.it b{display:block;font-size:12.5px}.it span{color:#64748B}
+.fi{border-radius:14px;background:#F6F8FA;padding:16px;margin-top:14px}.fi h2{font-size:17px;margin:6px 0 4px}.fi p{font-size:12px;color:#475569;line-height:1.5}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.spec div{background:#fff;border:1px solid #E3E7EE;border-radius:10px;padding:8px 10px;font-size:11px;color:#64748B}.spec b{display:block;color:#1E2648;font-size:13px}
+.qty{display:flex;align-items:center;gap:10px;margin:12px 0}.qty button{width:30px;height:30px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;font-size:16px;cursor:pointer}.qty b{font-size:16px;width:24px;text-align:center}
+.ok-msg{display:none;margin-top:10px;background:#E6F6EF;color:#0F7A4A;border-radius:10px;padding:10px;font-size:12px;font-weight:600}
+.lab{position:absolute;transform:translate(-50%,-100%);background:#1E2648;color:#fff;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:7px;white-space:nowrap;pointer-events:none;z-index:2}
+.lab:after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-top-color:#1E2648;border-bottom:0}
+@media(max-width:700px){#v{right:0;bottom:46%}#side{top:auto;height:46%;width:100%;border-left:0;border-top:1px solid #E3E7EE}.hint{display:none}}
+</style></head><body><div class="top"><img src="logo.png" alt="Erium"><span class="t">Centrale de gaz médicaux : choisir, commander</span><span class="s">Exemple · chiffres illustratifs</span></div>
+<div id="v"></div><div class="hint"><span class="ico" style="background:#FDECE9;color:#E4371E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.1 12 6M5.1 8l-2.9-.8M6 12l-1.9 2M7.2 2.2 8 5.1"/><path d="M9 9.1a.5.5 0 0 1 .6-.6l11 4.4a.5.5 0 0 1-.1.9l-4.2 1.3a2 2 0 0 0-1.3 1.3l-1.3 4.2a.5.5 0 0 1-.9.1Z"/></svg></span>Cliquez sur un élément de la centrale</div>
+<div id="side">
+ <div style="font-size:10.5px;font-weight:700;color:#E4371E;letter-spacing:.06em">HÔPITAL A · LOCAL DES GAZ MÉDICAUX</div>
+ <div class="lst" id="lst"></div>
+ <div class="fi" id="fi"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const ITEMS={
+ o2:{n:'Bouteille d\'oxygène médical B50',s:'Rampe de 2 × 5 bouteilles',d:'Oxygène médical conforme à la pharmacopée, bouteille de 50 litres à 200 bars, robinet à détendeur intégré.',sp:[['Contenance','10,6 m³'],['Pression','200 bars'],['Couleur','Ogive blanche'],['Délai','24 h']],p:'Échange plein contre vide'},
+ cadre:{n:'Cadre de 9 bouteilles B50',s:'Réserve de secours',d:'Cadre de 9 bouteilles reliées, manutention au chariot élévateur. Réserve pour 3 jours au rythme moyen de l\'hôpital.',sp:[['Contenance','95 m³'],['Pression','200 bars'],['Poids','1,1 t'],['Délai','48 h']],p:'Location du cadre au mois'},
+ inv:{n:'Inverseur automatique',s:'Bascule rampe A / rampe B',d:'Passe seul sur la rampe pleine quand la rampe en service est vide, sans coupure pour les services. Alerte envoyée à Erium.',sp:[['Débit','60 m³/h'],['Sortie','4 à 5 bars'],['Alarme','Sèche + SMS'],['Pose','1 journée']],p:'Fourni, posé, entretenu'},
+ det:{n:'Détendeur et manomètres',s:'Détente de 200 à 5 bars',d:'Détendeur de centrale avec manomètres d\'entrée et de sortie, soupape de sécurité et vannes d\'isolement.',sp:[['Entrée','200 bars'],['Sortie','5 bars'],['Norme','ISO 7396'],['Contrôle','Annuel']],p:'Contrat d\'entretien'},
+ res:{n:'Réseau vers les services',s:'Bloc, réanimation, chambres',d:'Tuyauterie cuivre dégraissée vers les prises murales. Contrôle d\'étanchéité et de pureté à chaque visite.',sp:[['Prises','120'],['Services','6'],['Visite','Trimestrielle'],['Rapport','Sous 48 h']],p:'Visite et certificat'}
+};
+const lst=document.getElementById('lst'),fi=document.getElementById('fi');let cur=null,q=1;
+Object.entries(ITEMS).forEach(([k,v])=>{const d=document.createElement('div');d.className='it';d.dataset.k=k;d.innerHTML='<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="10" height="16" rx="4"/><path d="M10 6V3h4v3"/></svg></span><div><b>'+v.n+'</b><span>'+v.s+'</span></div>';d.onclick=()=>pick(k);lst.appendChild(d)});
+function pick(k){cur=k;q=1;document.querySelectorAll('.it').forEach(e=>e.classList.toggle('on',e.dataset.k==k));const v=ITEMS[k];
+ fi.innerHTML='<span class="p bl">'+v.p+'</span><h2>'+v.n+'</h2><p>'+v.d+'</p><div class="spec">'+v.sp.map(x=>'<div>'+x[0]+'<b>'+x[1]+'</b></div>').join('')+'</div><div class="qty"><button id="m">−</button><b id="q">1</b><button id="pl">+</button><span style="font-size:12px;color:#64748B">quantité</span></div><button class="btn" id="cmd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h3l2.7 13a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg> Commander</button> <button class="btn2">Demander un devis</button><div class="ok-msg" id="okm">Commande transmise à l\'agence. Livraison proposée demain matin.</div>';
+ document.getElementById('m').onclick=()=>{q=Math.max(1,q-1);document.getElementById('q').textContent=q};document.getElementById('pl').onclick=()=>{q++;document.getElementById('q').textContent=q};
+ document.getElementById('cmd').onclick=()=>document.getElementById('okm').style.display='block';
+ Object.values(groups).forEach(g=>g.userData.hl(g.userData.k==k));}
+const V=document.getElementById('v');const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(V.clientWidth,V.clientHeight);R.shadowMap.enabled=true;R.toneMapping=THREE.ACESFilmicToneMapping;V.appendChild(R.domElement);
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(36,V.clientWidth/V.clientHeight,.1,100);C.position.set(5.5,6.2,13.8);
+const O=new OrbitControls(C,R.domElement);O.target.set(0.2,1.2,-1);O.enableDamping=true;O.minDistance=6;O.maxDistance=18;O.maxPolarAngle=1.45;
+S.add(new THREE.HemisphereLight(0xffffff,0xb8c2d2,1.1));const L=new THREE.DirectionalLight(0xffffff,2.2);L.position.set(6,10,6);L.castShadow=true;L.shadow.mapSize.set(2048,2048);L.shadow.camera.left=-8;L.shadow.camera.right=8;L.shadow.camera.top=8;L.shadow.camera.bottom=-8;S.add(L);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.1},o));
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),M(0xE6EAF0,{roughness:.95}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+const slab=new THREE.Mesh(new RoundedBoxGeometry(11,.12,5,3,.05),M(0xD5DBE3,{roughness:.9}));slab.position.set(0,.06,0);slab.receiveShadow=true;S.add(slab);
+const wall=new THREE.Mesh(new THREE.BoxGeometry(11,3.6,.18),M(0xF8F9FB,{roughness:.9}));wall.position.set(0,1.8,-2.5);wall.receiveShadow=true;S.add(wall);
+const groups={};const steel=M(0xAEB6C2,{metalness:.85,roughness:.3}),copper=M(0xC67B4E,{metalness:.8,roughness:.32});
+function grp(k){const g=new THREE.Group();g.userData.k=k;const mats=[];g.userData.reg=m=>mats.push([m,m.emissive.getHex()]);g.userData.hl=on=>mats.forEach(([m,e])=>{m.emissive.setHex(on?0xE4371E:e);m.emissiveIntensity=on?.35:1});groups[k]=g;S.add(g);return g}
+function bottle(g,x,z,h=1.75,r=.2){const body=M(0x2F6E4A);const cap=M(0xFFFFFF,{roughness:.3});g.userData.reg(body);g.userData.reg(cap);
+ const b=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,40),body);b.position.set(x,.12+h/2,z);b.castShadow=true;g.add(b);
+ const sh=new THREE.Mesh(new THREE.SphereGeometry(r,40,20,0,Math.PI*2,0,Math.PI/2),cap);sh.position.set(x,.12+h,z);sh.castShadow=true;g.add(sh);
+ const v=new THREE.Mesh(new THREE.CylinderGeometry(.06,.07,.18,20),steel);v.position.set(x,.12+h+r+.05,z);g.add(v);
+ const hw=new THREE.Mesh(new THREE.TorusGeometry(.08,.02,10,24),M(0x1E2648));hw.position.set(x,.12+h+r+.17,z);hw.rotation.x=Math.PI/2;g.add(hw);}
+// rampes A et B
+const ga=grp('o2');[-4.6,-4.1,-3.6,-3.1,-2.6].forEach(x=>bottle(ga,x,-1.95));[-4.6,-4.1,-3.6,-3.1,-2.6].forEach(x=>bottle(ga,x,-1.4));
+[ -1.95,-1.4].forEach(z=>{const bar=new THREE.Mesh(new THREE.BoxGeometry(2.6,.06,.06),M(0x1E2648));bar.position.set(-3.6,1.25,z);ga.add(bar)});
+// cadre 9 bouteilles
+const gc=grp('cadre');const fr=M(0xE4371E,{metalness:.4,roughness:.4});gc.userData.reg(fr);
+for(let i=0;i<3;i++)for(let j=0;j<3;j++)bottle(gc,2.7+i*.46,-1.75+j*.46,1.6,.19);
+[[2.2,-2.25],[4.12,-2.25],[2.2,-.31],[4.12,-.31]].forEach(([x,z])=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.08,2.05,.08),fr);p.position.set(x,1.14,z);p.castShadow=true;gc.add(p)});
+[.2,1.1,2.12].forEach(y=>{[[3.16,-2.25,1.98,.07],[3.16,-.31,1.98,.07]].forEach(([x,z,w,d])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,.07,d),fr);b.position.set(x,y,z);gc.add(b)});[[2.2,-1.28],[4.12,-1.28]].forEach(([x,z])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.07,.07,1.98),fr);b.position.set(x,y,z);gc.add(b)})});
+// inverseur
+const gi=grp('inv');const box=M(0xFFFFFF,{roughness:.35});gi.userData.reg(box);const ib=new THREE.Mesh(new RoundedBoxGeometry(1.3,1.0,.32,4,.05),box);ib.position.set(-.6,1.75,-2.25);ib.castShadow=true;gi.add(ib);
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(.55,.28),M(0x1E2648,{emissive:0x0f7a4a,emissiveIntensity:.25}));scr.position.set(-.6,1.9,-2.08);gi.add(scr);
+[-.9,-.3].forEach((x,i)=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.05,16,16),M(i?0xF59E0B:0x16A34A,{emissive:i?0xF59E0B:0x16A34A,emissiveIntensity:.8}));l.position.set(x-.3+.6*i+.3,1.48,-2.07);gi.add(l)});
+// détendeur + manomètres
+const gd=grp('det');const dm=M(0xD9DEE6,{metalness:.7,roughness:.3});gd.userData.reg(dm);
+[-1.6,.4].forEach(x=>{const g1=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.07,32),dm);g1.rotation.x=Math.PI/2;g1.position.set(x,1.85,-2.15);gd.add(g1);const f=new THREE.Mesh(new THREE.CircleGeometry(.14,32),M(0xffffff));f.position.set(x,1.85,-2.11);gd.add(f);const n=new THREE.Mesh(new THREE.BoxGeometry(.02,.11,.01),M(0xE4371E));n.position.set(x+.02,1.88,-2.1);n.rotation.z=-.7;gd.add(n)});
+// réseau cuivre
+const gr=grp('res');gr.userData.reg(copper);
+const pipe=(a,b)=>{const v=new THREE.Vector3().subVectors(b,a);const m=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,v.length(),16),copper);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.clone().normalize());m.castShadow=true;gr.add(m)};
+const P3=(x,y,z)=>new THREE.Vector3(x,y,z);
+pipe(P3(-3.6,1.25,-2.3),P3(-3.6,2.5,-2.3));pipe(P3(-3.6,2.5,-2.3),P3(5.2,2.5,-2.3));pipe(P3(3.16,2.12,-2.3),P3(3.16,2.5,-2.3));pipe(P3(-.6,2.25,-2.3),P3(-.6,2.5,-2.3));pipe(P3(5.2,2.5,-2.3),P3(5.2,3.5,-2.3));
+const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.32),M(0x2F6E4A));sign.position.set(4.6,3.05,-2.39);gr.add(sign);
+// étiquettes
+const LAB=[['o2','Rampes A et B',-3.6,2.35,-1.6],['cadre','Cadre 9 bouteilles',3.16,2.45,-1.2],['inv','Inverseur',-.6,2.45,-2.2],['res','Vers les services',5.2,3.7,-2.3]].map(([k,t,x,y,z])=>{const d=document.createElement('div');d.className='lab';d.textContent=t;V.appendChild(d);return [d,new THREE.Vector3(x,y,z)]});
+const ray=new THREE.Raycaster(),mo=new THREE.Vector2();
+R.domElement.addEventListener('click',e=>{const r=R.domElement.getBoundingClientRect();mo.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mo,C);const h=ray.intersectObjects(Object.values(groups),true)[0];if(h){let o=h.object;while(o&&!o.userData.k)o=o.parent;if(o)pick(o.userData.k)}});
+addEventListener('resize',()=>{C.aspect=V.clientWidth/V.clientHeight;C.updateProjectionMatrix();R.setSize(V.clientWidth,V.clientHeight)});
+(function a(){requestAnimationFrame(a);O.update();R.render(S,C);LAB.forEach(([d,p])=>{const v=p.clone().project(C);d.style.left=((v.x+1)/2*V.clientWidth)+'px';d.style.top=((1-v.y)/2*V.clientHeight)+'px'})})();
+pick('inv');window.__ready=true;
+</script></body></html>
