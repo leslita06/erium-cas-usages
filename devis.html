@@ -1,0 +1,60 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Devis automatique : prêt en 2 minutes</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:#F4F6F9;color:#1E2648;-webkit-font-smoothing:antialiased}
+.top{display:flex;align-items:center;gap:16px;background:#fff;padding:14px 28px;border-bottom:1px solid #E3E7EE;position:relative;z-index:5}
+.top img{height:28px}.top .t{font-weight:700;font-size:16px}.top .s{margin-left:auto;font-size:11.5px;background:#E7F4F3;color:#1F7A74;padding:6px 12px;border-radius:20px;font-weight:700}
+.c{background:#fff;border:1px solid #E3E7EE;border-radius:14px;padding:16px}
+h3{font-size:13.5px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.p{display:inline-block;padding:3px 9px;border-radius:12px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.ok{background:#E6F6EF;color:#0F7A4A}.wa{background:#FFF4E5;color:#B45309}.ko{background:#FDECE9;color:#B42318}.bl{background:#E7F4F3;color:#1F7A74}.nv{background:#E8EAF2;color:#1E2648}
+.btn svg,.btn2 svg{width:15px;height:15px;flex:none}.leaflet-tile-pane{filter:grayscale(.85) brightness(1.06) contrast(.92)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;background:#E4371E;color:#fff;font-size:12px;font-weight:700;border:0;cursor:pointer;font-family:inherit}
+.btn2{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid #CBD5E1;background:#fff;font-size:12px;font-weight:600;color:#334155;cursor:pointer;font-family:inherit}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{padding:7px 12px;border-radius:20px;background:#fff;border:1px solid #E3E7EE;font-size:11.5px;font-weight:600;color:#475569;cursor:pointer;font-family:inherit}
+.seg button.on{background:#1E2648;color:#fff;border-color:#1E2648}
+.kk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.kv{font-size:26px;font-weight:700}.kl{font-size:11.5px;color:#64748B;margin-top:3px}
+.ico{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:#FDECE9;color:#E4371E;flex:none}
+.ico svg{width:17px;height:17px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:8px 6px;border-bottom:1px solid #EEF1F5;text-align:left}th{color:#64748B;font-weight:600;font-size:10.5px;text-transform:uppercase}
+.foot{padding:4px 28px 18px;font-size:10.5px;color:#94A3B8}
+
+.w{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px;padding:16px 22px}
+.stp{display:flex;gap:10px;align-items:center;margin-bottom:10px}.stp .n{width:26px;height:26px;border-radius:50%;background:#1E2648;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}.stp b{font-size:13px}.stp span{margin-left:auto}
+.mail .hd{font-size:11.5px;color:#64748B;line-height:1.7;border-bottom:1px solid #EEF1F5;padding-bottom:8px;margin-bottom:10px}.mail .hd b{color:#1E2648}
+.mail p{font-size:12.3px;line-height:1.55;color:#334155;margin-bottom:8px}.hl{background:#FFF4E5;border-radius:3px;padding:0 2px}
+.dv{background:#fff;border-radius:6px;box-shadow:0 8px 24px rgba(30,38,72,.12);padding:22px 22px 18px;border:1px solid #E3E7EE}
+.dv .eh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #E4371E;padding-bottom:10px}.dv .eh img{height:30px}.dv .eh div{text-align:right;font-size:10.5px;color:#64748B;line-height:1.5}.dv .eh b{font-size:15px;color:#1E2648}
+.dv .cl{display:flex;justify-content:space-between;font-size:11px;margin:12px 0;color:#475569;line-height:1.5}
+.dv table td,.dv table th{font-size:11px;padding:6px 5px}.dv td.r,.dv th.r{text-align:right}
+.tot{margin-left:auto;width:60%;margin-top:8px;font-size:11.5px}.tot div{display:flex;justify-content:space-between;padding:4px 0}.tot .g{border-top:2px solid #1E2648;font-weight:700;font-size:13px;margin-top:4px;padding-top:6px}
+.cond{font-size:10px;color:#64748B;margin-top:10px;line-height:1.5}
+.rep p{font-size:12.3px;line-height:1.55;color:#334155;margin-bottom:8px}.att{display:flex;gap:8px;align-items:center;border:1px solid #E3E7EE;border-radius:10px;padding:8px 10px;font-size:11.5px;margin:10px 0}.att .ico{width:26px;height:26px}
+.chk{display:grid;gap:6px;margin:10px 0}.chk div{display:flex;gap:8px;font-size:11.5px;align-items:center}.chk div:before{content:"✓";width:16px;height:16px;border-radius:50%;background:#E6F6EF;color:#0F7A4A;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tl{display:flex;gap:10px;align-items:center;padding:12px 22px 0;font-size:12px;color:#475569;font-weight:600}.tl .p{font-size:11px}
+@media(max-width:700px){.w{grid-template-columns:1fr;padding:12px}}
+</style></head><body><div class="top"><img src="logo.png" alt="Erium"><span class="t">Devis automatique : prêt en 2 minutes</span><span class="s">Exemple · chiffres illustratifs</span></div>
+<div class="tl"><span class="ico" style="background:#E6F6EF;color:#0F7A4A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span> Demande reçue à 10 h 14 · devis prêt à 10 h 16 · <span class="p ok">en attente de votre validation</span></div>
+<div class="w">
+ <div class="c mail"><div class="stp"><span class="n">1</span><b>La demande arrive</b><span class="p wa">Reçu 10:14</span></div>
+  <div class="hd">De : <b>Service achats, Clinique A</b><br>Objet : <b>Demande de prix oxygène et azote</b></div>
+  <p>Bonjour,</p><p>Pour l'ouverture de notre nouveau bloc, merci de nous faire une offre pour <span class="hl">10 bouteilles d'oxygène médical B50</span>, <span class="hl">2 bouteilles de protoxyde d'azote B20</span> et la <span class="hl">location d'un inverseur automatique</span> avec pose.</p><p>Livraison souhaitée <span class="hl">sous 10 jours</span>.</p><p>Cordialement,<br>Service achats</p>
+ </div>
+ <div><div class="stp"><span class="n">2</span><b>Le devis est chiffré</b><span class="p bl">Tarif 2026 appliqué</span></div>
+ <div class="dv"><div class="eh"><img src="logo.png"><div><b>DEVIS N° CI-2026-1184</b><br>Abidjan, le 30 novembre 2026<br>Validité : 30 jours</div></div>
+  <div class="cl"><div><b>Erium Côte d'Ivoire</b><br>Agence d'Abidjan</div><div style="text-align:right"><b>Clinique A</b><br>Service achats</div></div>
+  <table><tr><th>Désignation</th><th class="r">Qté</th><th class="r">P.U. HT</th><th class="r">Total HT</th></tr>
+  <tr><td>Oxygène médical B50, échange</td><td class="r">10</td><td class="r">42 000</td><td class="r">420 000</td></tr>
+  <tr><td>Protoxyde d'azote B20</td><td class="r">2</td><td class="r">68 000</td><td class="r">136 000</td></tr>
+  <tr><td>Consigne bouteilles (remboursable)</td><td class="r">12</td><td class="r">15 000</td><td class="r">180 000</td></tr>
+  <tr><td>Inverseur automatique, location mensuelle</td><td class="r">1</td><td class="r">85 000</td><td class="r">85 000</td></tr>
+  <tr><td>Pose et mise en service</td><td class="r">1</td><td class="r">150 000</td><td class="r">150 000</td></tr></table>
+  <div class="tot"><div><span>Total HT</span><span>971 000</span></div><div><span>TVA 18 %</span><span>174 780</span></div><div class="g"><span>Total TTC (FCFA)</span><span>1 145 780</span></div></div>
+  <div class="cond">Livraison sous 7 jours ouvrés à compter de la commande. Paiement à 30 jours. Consigne remboursée au retour des bouteilles.</div></div></div>
+ <div class="c rep"><div class="stp"><span class="n">3</span><b>La réponse est prête</b><span class="p ok">Brouillon</span></div>
+  <p>Bonjour,</p><p>Merci pour votre demande. Vous trouverez ci-joint notre offre pour l'équipement de votre nouveau bloc. Nous pouvons livrer et poser l'inverseur sous 7 jours ouvrés.</p><p>Notre technicien peut passer cette semaine pour repérer le local des gaz.</p>
+  <div class="att"><span class="ico" style="background:#FDECE9;color:#E4371E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><div><b>Devis CI-2026-1184.pdf</b><br><span style="color:#64748B">1 page · en-tête Erium</span></div></div>
+  <div class="chk"><div>Prix du tarif 2026 de la filiale</div><div>Remise client : aucune (nouveau compte)</div><div>Stock disponible à l'agence d'Abidjan</div></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m9 11 3 3L22 4"/></svg> Valider et envoyer</button><button class="btn2">Modifier</button></div>
+ </div>
+</div>
+<div class="foot">Préparé par vos Experts IA · chiffres illustratifs, à remplacer par vos données</div></body></html>
