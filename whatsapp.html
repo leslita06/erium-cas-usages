@@ -1,0 +1,66 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Commande de recharge sur WhatsApp</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:#F4F6F9;color:#1E2648;-webkit-font-smoothing:antialiased}
+.top{display:flex;align-items:center;gap:16px;background:#fff;padding:14px 28px;border-bottom:1px solid #E3E7EE;position:relative;z-index:5}
+.top img{height:28px}.top .t{font-weight:700;font-size:16px}.top .s{margin-left:auto;font-size:11.5px;background:#E7F4F3;color:#1F7A74;padding:6px 12px;border-radius:20px;font-weight:700}
+.c{background:#fff;border:1px solid #E3E7EE;border-radius:14px;padding:16px}
+h3{font-size:13.5px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.p{display:inline-block;padding:3px 9px;border-radius:12px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.ok{background:#E6F6EF;color:#0F7A4A}.wa{background:#FFF4E5;color:#B45309}.ko{background:#FDECE9;color:#B42318}.bl{background:#E7F4F3;color:#1F7A74}.nv{background:#E8EAF2;color:#1E2648}
+.btn svg,.btn2 svg{width:15px;height:15px;flex:none}.leaflet-tile-pane{filter:grayscale(.85) brightness(1.06) contrast(.92)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;background:#E4371E;color:#fff;font-size:12px;font-weight:700;border:0;cursor:pointer;font-family:inherit}
+.btn2{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid #CBD5E1;background:#fff;font-size:12px;font-weight:600;color:#334155;cursor:pointer;font-family:inherit}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{padding:7px 12px;border-radius:20px;background:#fff;border:1px solid #E3E7EE;font-size:11.5px;font-weight:600;color:#475569;cursor:pointer;font-family:inherit}
+.seg button.on{background:#1E2648;color:#fff;border-color:#1E2648}
+.kk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.kv{font-size:26px;font-weight:700}.kl{font-size:11.5px;color:#64748B;margin-top:3px}
+.ico{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:#FDECE9;color:#E4371E;flex:none}
+.ico svg{width:17px;height:17px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:8px 6px;border-bottom:1px solid #EEF1F5;text-align:left}th{color:#64748B;font-weight:600;font-size:10.5px;text-transform:uppercase}
+.foot{padding:4px 28px 18px;font-size:10.5px;color:#94A3B8}
+
+body{background:#E9EDF3}.wrap{display:flex;justify-content:center;gap:40px;align-items:flex-start;padding:24px}
+.ph{width:390px;height:780px;background:#ECE5DD;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(30,38,72,.18);border:8px solid #1F1E1D}
+.wh{background:#075E54;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}.av{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}.av img{width:30px}
+.wh b{font-size:14px;display:block}.wh span{font-size:11px;opacity:.85}
+.ch{flex:1;overflow:auto;padding:10px 10px 14px;display:flex;flex-direction:column;gap:6px;background-image:radial-gradient(#D9D1C7 1px,transparent 1px);background-size:14px 14px}
+.m{max-width:80%;padding:7px 9px 5px;border-radius:9px;font-size:12.6px;line-height:1.38;box-shadow:0 1px 1px rgba(0,0,0,.08);position:relative}
+.m .h{display:block;text-align:right;font-size:9.5px;color:#7a8a8a;margin-top:2px}
+.in{background:#fff;align-self:flex-start;border-top-left-radius:2px}.out{background:#DCF8C6;align-self:flex-end;border-top-right-radius:2px}
+.vo{display:flex;align-items:center;gap:8px;min-width:200px}.vo .pl{width:28px;height:28px;border-radius:50%;background:#075E54;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px}
+.wave{flex:1;height:22px;background:repeating-linear-gradient(90deg,#7a9a8a 0 2px,transparent 2px 5px);mask:linear-gradient(90deg,#000 0,#000 100%);opacity:.7;border-radius:3px}
+.tr{font-size:11px;color:#5f6f6f;font-style:italic;margin-top:4px;border-top:1px solid #eee;padding-top:4px}
+.lb{margin-top:6px;border-top:1px solid #eee;padding-top:6px;text-align:center;color:#128C7E;font-weight:600;font-size:12.5px}
+.opt{display:grid;gap:4px;margin-top:6px}.opt div{border:1px solid #D6E4E0;border-radius:7px;padding:6px 8px;font-size:12px;display:flex;justify-content:space-between}.opt div.on{background:#E8F5F1;border-color:#128C7E;font-weight:600}
+.trk{display:grid;gap:5px;margin-top:6px}.trk div{display:flex;gap:6px;align-items:center;font-size:11.5px}.trk i{width:9px;height:9px;border-radius:50%;background:#25D366;flex:none}.trk div.no i{background:#C9D2CF}
+.day{align-self:center;background:#E1F2FB;color:#456;font-size:10.5px;padding:3px 9px;border-radius:7px;margin:4px 0}
+.ft{background:#F0F0F0;padding:8px;display:flex;gap:8px;align-items:center}.ft div{flex:1;background:#fff;border-radius:20px;padding:9px 12px;font-size:12px;color:#999}.ft span{width:36px;height:36px;border-radius:50%;background:#075E54;color:#fff;display:flex;align-items:center;justify-content:center}
+.ft span svg{width:17px}
+.side{width:380px;display:grid;gap:12px}.st{display:flex;gap:12px;align-items:flex-start}.st b{font-size:13px;display:block}.st span{font-size:12px;color:#64748B}
+@media(max-width:700px){.wrap{padding:0;display:block}.ph{width:100%;height:calc(100vh - 57px);border:0;border-radius:0;box-shadow:none}.side{display:none}.top{display:none}}
+</style></head><body><div class="top"><img src="logo.png" alt="Erium"><span class="t">Commande de recharge sur WhatsApp</span><span class="s">Exemple · chiffres illustratifs</span></div>
+<div class="wrap"><div class="ph">
+<div class="wh"><div class="av"><img src="logo.png"></div><div><b>Erium Côte d'Ivoire</b><span>compte professionnel</span></div></div>
+<div class="ch">
+ <div class="day">AUJOURD'HUI</div>
+ <div class="m in" style="display:none"></div>
+ <div class="m out"><div class="vo"><span class="pl">▶</span><div class="wave"></div><span style="font-size:10.5px;color:#5f6f6f">0:14</span></div><div class="tr">« Bonjour, c'est l'atelier E à Yopougon. Il me faut de l'argon pour demain. »</div><span class="h">08:02 ✓✓</span></div>
+ <div class="m in">Bonjour, atelier E. J'ai bien compris votre message vocal : de l'argon pour demain. Quelle bouteille ?<div class="opt"><div class="on">Argon B50 (10 m³)<span>×2</span></div><div>Argon B20 (4 m³)</div><div>Mélange argon / CO2 B50</div><div>Autre</div></div><span class="h">08:02</span></div>
+ <div class="m out">2 B50 argon comme d'habitude<span class="h">08:03 ✓✓</span></div>
+ <div class="m in">Parfait. Créneau de livraison demain, mardi 1er décembre ?<div class="opt"><div>7 h 00 à 9 h 00</div><div class="on">9 h 00 à 11 h 00</div><div>14 h 00 à 16 h 00</div><div>Autre</div></div><span class="h">08:03</span></div>
+ <div class="m out">9h 11h<span class="h">08:03 ✓✓</span></div>
+ <div class="m in"><b>Commande confirmée</b><br>2 × argon B50, échange contre 2 bouteilles vides.<br>Livraison mardi 1er déc., 9 h à 11 h, atelier E, Yopougon.<br>Total : 96 000 FCFA, payable à la livraison.<div class="lb">Voir le bon de commande</div><span class="h">08:04</span></div>
+ <div class="day">MARDI</div>
+ <div class="m in"><b>Votre livraison est en route</b><div class="trk"><div><i></i>Préparée à l'agence, 7 h 40</div><div><i></i>Camion parti, 8 h 55</div><div class="no"><i></i>Arrivée prévue vers 9 h 40</div></div><div class="lb">Suivre le camion</div><span class="h">08:56</span></div>
+ <div class="m in">Livré ✓. 2 bouteilles vides récupérées. Merci, atelier E.<span class="h">09:47</span></div>
+ <div class="day">DANS 3 SEMAINES</div>
+ <div class="m in">Bonjour, il vous reste 1 bouteille Erium vide depuis le 2 novembre. On la récupère lors de votre prochaine livraison ?<div class="opt"><div>Oui, avec la prochaine commande</div><div>Passez la prendre cette semaine</div><div>Autre</div></div><span class="h">10:15</span></div>
+</div>
+<div class="ft"><div>Message</div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span></div>
+</div>
+<div class="side">
+ <div class="c st"><span class="ico" style="background:#E6F6EF;color:#0F7A4A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><div><b>Le client écrit ou parle</b><span>Texte ou note vocale, en français courant. L'assistant comprend et reformule.</span></div></div>
+ <div class="c st"><span class="ico" style="background:#FDECE9;color:#E4371E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="10" height="16" rx="4"/><path d="M10 6V3h4v3"/></svg></span><div><b>Il propose, le client choisit</b><span>Types de bouteilles et créneaux en liste, toujours avec « Autre ».</span></div></div>
+ <div class="c st"><span class="ico" style="background:#E8EAF2;color:#1E2648"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.7a1 1 0 0 0-.2-.6l-3.5-4.3a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><div><b>Confirmation et suivi</b><span>Bon de commande, suivi du camion, preuve de livraison.</span></div></div>
+ <div class="c st"><span class="ico" style="background:#E7F4F3;color:#1F7A74"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><b>Les bouteilles vides reviennent</b><span>Rappel automatique des bouteilles restées chez le client.</span></div></div>
+</div></div>
+<script>document.querySelector('.ch').scrollTop=0;window.__ready=true</script></body></html>
