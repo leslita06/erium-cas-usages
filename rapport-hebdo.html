@@ -7,162 +7,89 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Montserrat',sans-serif;background:#F7FAFC;min-height:100vh;padding:32px 16px}
-.container{max-width:900px;margin:0 auto}
-.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
-.header-left{display:flex;align-items:center;gap:16px}
-.header img{height:40px}
-h1{color:#2D3748;font-size:22px;font-weight:700}
-.date-badge{background:#E6FFFA;color:#319795;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:500}
-.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
-.kpi{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.06);text-align:center}
-.kpi-value{font-size:32px;font-weight:700;color:#7DC5C1}
-.kpi-label{font-size:12px;color:#718096;margin-top:6px}
-.kpi-change{font-size:12px;margin-top:4px;font-weight:500}
-.kpi-change.up{color:#E53E3E}
-.kpi-change.down{color:#38A169}
-.card{background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);overflow:hidden;margin-bottom:24px}
-.card-header{padding:20px 28px;border-bottom:1px solid #E2E8F0;display:flex;align-items:center;justify-content:space-between}
-.card-header h2{font-size:16px;color:#2D3748;font-weight:600}
-.card-body{padding:24px 28px}
+body{font-family:'Montserrat',sans-serif;background:#E7F4F3;min-height:100vh}
+.top{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:10px;background:#fff;padding:12px 16px;border-bottom:1px solid #E2E8F0}
+.top img{height:28px}.top .t{font-weight:700;font-size:16px}.top .s{margin-left:auto;font-size:11.5px;background:#E7F4F3;color:#1F7A74;padding:6px 12px;border-radius:20px;font-weight:700}
+.container{max-width:600px;margin:0 auto;padding:24px 16px}
+.subtitle{text-align:center;color:#718096;font-size:14px;margin-bottom:24px}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);overflow:hidden;margin-bottom:16px}
+.card-header{background:linear-gradient(135deg,#7DC5C1 0%,#5FB3AE 100%);padding:24px;color:#fff;text-align:center}
+.card-header h1{font-size:18px;font-weight:700;margin-bottom:6px}
+.card-header p{font-size:13px;opacity:0.9}
+.client-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.2);padding:6px 14px;border-radius:16px;margin-top:12px;font-size:12px}
+.body{padding:24px}
+.section-title{font-size:14px;font-weight:600;color:#2D3748;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid #7DC5C1;display:flex;align-items:center;gap:8px}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
+.kpi{background:#F7FAFC;border-radius:12px;padding:16px;text-align:center}
+.kpi-value{font-size:28px;font-weight:700;color:#7DC5C1}
+.kpi-label{font-size:11px;color:#718096;margin-top:4px}
+.table-wrap{overflow-x:auto;margin-bottom:24px}
 table{width:100%;border-collapse:collapse}
-th{background:#F7FAFC;padding:12px 16px;text-align:left;font-size:12px;font-weight:600;color:#718096;text-transform:uppercase}
-td{padding:14px 16px;border-bottom:1px solid #EDF2F7;font-size:14px;color:#4A5568}
-.service-name{font-weight:500;color:#2D3748}
-.change-up{color:#E53E3E;font-weight:500}
-.change-down{color:#38A169;font-weight:500}
-.alert-box{background:#FFFBEB;border-left:4px solid #F6AD55;padding:16px 20px;border-radius:0 12px 12px 0;display:flex;align-items:flex-start;gap:12px}
-.alert-icon{font-size:20px}
-.alert-content h4{color:#C05621;font-size:14px;font-weight:600;margin-bottom:4px}
-.alert-content p{color:#744210;font-size:13px}
-.epreuves-list{display:grid;gap:12px}
-.epreuve-item{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#F7FAFC;border-radius:10px}
-.epreuve-info{display:flex;align-items:center;gap:12px}
-.epreuve-icon{width:36px;height:36px;background:#7DC5C1;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
-.epreuve-id{font-weight:500;color:#2D3748;font-size:14px}
-.epreuve-type{font-size:12px;color:#718096}
-.epreuve-date{font-size:13px;color:#E53E3E;font-weight:500}
+th{background:#F7FAFC;padding:10px 12px;font-size:11px;font-weight:600;color:#718096;text-align:left;text-transform:uppercase}
+td{padding:10px 12px;font-size:13px;color:#4A5568;border-bottom:1px solid #E2E8F0}
+tr:last-child td{border-bottom:none}
+.status{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.status.ok{background:#C6F6D5;color:#276749}
+.status.low{background:#FED7D7;color:#C53030}
+.status.warning{background:#FEEBC8;color:#C05621}
+.delivery-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E2E8F0}
+.delivery-item:last-child{border-bottom:none}
+.delivery-info{font-size:13px;color:#4A5568}
+.delivery-info strong{color:#2D3748}
+.delivery-date{font-size:12px;color:#718096;text-align:right}
+.alert-box{background:#FFF5F5;border:2px solid #FC8181;border-radius:12px;padding:16px;margin-top:16px}
+.alert-box h4{color:#C53030;font-size:13px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.alert-box p{font-size:12px;color:#742A2A}
+.footer{padding:20px;text-align:center}
+.footer p{font-size:11px;color:#A0AEC0}
 </style>
 </head>
 <body>
+<div class="top"><img src="logo.png" alt="Erium"><span class="t">Rapport hebdomadaire automatique</span><span class="s">Chaque lundi</span></div>
 <div class="container">
-<div class="header">
-<div class="header-left">
-<img src="https://leslita06.github.io/erium-cas-usages/logo.png" alt="Erium">
-<h1>CHU de Cocody</h1>
-</div>
-<div class="date-badge">📅 Semaine du 25 au 30 novembre 2026</div>
-</div>
-<div class="kpi-row">
-<div class="kpi">
-<div class="kpi-value">127</div>
-<div class="kpi-label">Bouteilles livrées</div>
-<div class="kpi-change down">▼ 3% vs sem. préc.</div>
-</div>
-<div class="kpi">
-<div class="kpi-value">4 820</div>
-<div class="kpi-label">m³ d'oxygène</div>
-<div class="kpi-change up">▲ 5%</div>
-</div>
-<div class="kpi">
-<div class="kpi-value">98%</div>
-<div class="kpi-label">Taux de service</div>
-<div class="kpi-change down">stable</div>
-</div>
-<div class="kpi">
-<div class="kpi-value">6j</div>
-<div class="kpi-label">Stock restant</div>
-<div class="kpi-change up">⚠️ Bas</div>
-</div>
-</div>
+<p class="subtitle">Ce rapport est envoyé automatiquement chaque lundi à 8h00</p>
+
 <div class="card">
 <div class="card-header">
-<h2>Consommation par service</h2>
+<h1>📊 Rapport de la semaine</h1>
+<p>Semaine du 25 au 30 novembre 2026</p>
+<div class="client-badge">🏥 CHU de Cocody</div>
 </div>
-<div class="card-body">
+
+<div class="body">
+<h3 class="section-title">📈 Résumé de la semaine</h3>
+<div class="kpi-grid">
+<div class="kpi"><div class="kpi-value">47</div><div class="kpi-label">bouteilles livrées</div></div>
+<div class="kpi"><div class="kpi-value">3</div><div class="kpi-label">commandes traitées</div></div>
+<div class="kpi"><div class="kpi-value">24h</div><div class="kpi-label">délai moyen</div></div>
+<div class="kpi"><div class="kpi-value">2.4M</div><div class="kpi-label">FCFA facturés</div></div>
+</div>
+
+<h3 class="section-title">📦 État du stock</h3>
+<div class="table-wrap">
 <table>
-<thead>
-<tr><th>Service</th><th>Bouteilles</th><th>Volume</th><th>Évolution</th></tr>
-</thead>
-<tbody>
-<tr>
-<td class="service-name">Bloc opératoire</td>
-<td>42</td>
-<td>1 596 m³</td>
-<td class="change-down">▼ 8%</td>
-</tr>
-<tr>
-<td class="service-name">Réanimation</td>
-<td>35</td>
-<td>1 330 m³</td>
-<td class="change-up">▲ 12%</td>
-</tr>
-<tr>
-<td class="service-name">Urgences</td>
-<td>28</td>
-<td>1 064 m³</td>
-<td>—</td>
-</tr>
-<tr>
-<td class="service-name">Maternité</td>
-<td>22</td>
-<td>836 m³</td>
-<td class="change-down">▼ 5%</td>
-</tr>
-</tbody>
+<tr><th>Produit</th><th>Stock</th><th>Statut</th></tr>
+<tr><td>Oxygène B50</td><td>42 bouteilles</td><td><span class="status ok">✓ OK</span></td></tr>
+<tr><td>Oxygène B15</td><td>18 bouteilles</td><td><span class="status ok">✓ OK</span></td></tr>
+<tr><td>Protoxyde d'azote</td><td>8 bouteilles</td><td><span class="status warning">⚠ Bas</span></td></tr>
+<tr><td>Argon médical</td><td>3 bouteilles</td><td><span class="status low">⚠ Critique</span></td></tr>
 </table>
 </div>
-</div>
-<div class="card">
-<div class="card-body">
+
+<h3 class="section-title">🚚 Prochaines livraisons</h3>
+<div class="delivery-item"><div class="delivery-info"><strong>20× Oxygène B50</strong><br>Commande #1247</div><div class="delivery-date">Lundi 2 déc.<br>8h00-10h00</div></div>
+<div class="delivery-item"><div class="delivery-info"><strong>10× Protoxyde d'azote</strong><br>Commande #1248</div><div class="delivery-date">Mardi 3 déc.<br>14h00-16h00</div></div>
+
 <div class="alert-box">
-<div class="alert-icon">⚠️</div>
-<div class="alert-content">
-<h4>Attention : consommation en hausse</h4>
-<p>La réanimation a augmenté de 12% cette semaine. Au rythme actuel, votre stock couvrira 6 jours. Une livraison anticipée est recommandée.</p>
+<h4>⚠️ Action recommandée</h4>
+<p>Le stock d'argon médical est critique (3 bouteilles, environ 2 jours). Nous vous recommandons de passer commande avant mercredi.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="card">
-<div class="card-header">
-<h2>Prochaines épreuves de bouteilles</h2>
-</div>
-<div class="card-body">
-<div class="epreuves-list">
-<div class="epreuve-item">
-<div class="epreuve-info">
-<div class="epreuve-icon">O₂</div>
-<div>
-<div class="epreuve-id">OXY-2024-0847</div>
-<div class="epreuve-type">Oxygène B50</div>
-</div>
-</div>
-<div class="epreuve-date">5 déc. 2026</div>
-</div>
-<div class="epreuve-item">
-<div class="epreuve-info">
-<div class="epreuve-icon">O₂</div>
-<div>
-<div class="epreuve-id">OXY-2024-0923</div>
-<div class="epreuve-type">Oxygène B50</div>
-</div>
-</div>
-<div class="epreuve-date">12 déc. 2026</div>
-</div>
-<div class="epreuve-item">
-<div class="epreuve-info">
-<div class="epreuve-icon">O₂</div>
-<div>
-<div class="epreuve-id">OXY-2023-0412</div>
-<div class="epreuve-type">Oxygène B20</div>
-</div>
-</div>
-<div class="epreuve-date">15 déc. 2026</div>
-</div>
-</div>
-</div>
-</div>
+
+<div class="footer">
+<p>Erium · Gaz médicaux · Abidjan<br>Ce rapport a été généré automatiquement par l'assistant IA</p>
 </div>
 </body>
 </html>
